@@ -1,29 +1,29 @@
-# E-commerce E2E Testing Portfolio
+# Portfolio de tests E2E e-commerce
 
-A small end-to-end testing portfolio project built with Playwright and TypeScript. It exercises realistic shopping flows on [Sauce Demo](https://www.saucedemo.com/) and demonstrates maintainable test design, useful failure artifacts, and continuous integration.
+Projet de portfolio en assurance qualité logicielle, réalisé avec Playwright et TypeScript. Il couvre des parcours d'achat réalistes sur [Sauce Demo](https://www.saucedemo.com/) et montre une approche maintenable des tests, la collecte d'éléments utiles en cas d'échec et l'intégration continue.
 
-## What this project demonstrates
+## Ce que ce projet démontre
 
-- Page Object Model with focused page classes
-- Reusable test data kept separate from test specs
-- User-facing locators and explicit behavioral assertions
-- Smoke and regression tags for selective execution
-- Chromium execution in GitHub Actions
-- HTML reports, traces, screenshots, and videos retained on failures
-- TypeScript type checking as a separate CI step
+- Le modèle Page Object avec des classes dédiées aux pages
+- La séparation des données de test et des scénarios
+- L'utilisation de sélecteurs orientés utilisateur et d'assertions explicites
+- L'organisation des scénarios avec les tags smoke et regression
+- L'exécution sur Chromium avec GitHub Actions
+- La conservation des rapports HTML, traces, captures d'écran et vidéos en cas d'échec
+- La vérification des types TypeScript comme étape CI distincte
 
-## Scenarios
+## Scénarios couverts
 
-| Area | Scenario | Suite |
+| Domaine | Scénario | Suite |
 | --- | --- | --- |
-| Authentication | Valid credentials open the product inventory | Smoke |
-| Authentication | Invalid credentials show an error and keep the user on login | Smoke |
-| Cart | Adding a product updates the badge and cart contents | Smoke |
-| Cart | Removing a product leaves the cart empty | Regression |
-| Checkout | Valid customer details complete an order | Regression |
-| Checkout | Missing customer details show validation feedback | Regression |
+| Authentification | Des identifiants valides ouvrent l'inventaire des produits | Smoke |
+| Authentification | Des identifiants invalides affichent une erreur et maintiennent l'utilisateur sur la page de connexion | Smoke |
+| Panier | L'ajout d'un produit met à jour le compteur et le contenu du panier | Smoke |
+| Panier | Le retrait d'un produit laisse le panier vide | Regression |
+| Paiement | Des coordonnées valides permettent de terminer une commande | Regression |
+| Paiement | Des coordonnées manquantes déclenchent un message de validation | Regression |
 
-## Project structure
+## Structure du projet
 
 ```text
 pages/
@@ -40,22 +40,22 @@ tests/
 playwright.config.ts
 ```
 
-## Getting started
+## Installation
 
 ```bash
 npm install
 npx playwright install chromium
 ```
 
-## Run the suite
+## Exécuter les tests
 
 ```bash
-npm test                  # All end-to-end tests
-npm run test:smoke        # Smoke scenarios only
-npm run test:regression   # Regression scenarios only
-npm run test:headed       # Run with a visible browser
-npm run typecheck         # Check TypeScript types
-npm run report            # Open the latest HTML report
+npm test                  # Tous les tests de bout en bout
+npm run test:smoke        # Scénarios smoke seulement
+npm run test:regression   # Scénarios de régression seulement
+npm run test:headed       # Exécution avec navigateur visible
+npm run typecheck         # Vérification des types TypeScript
+npm run report            # Ouvrir le dernier rapport HTML
 ```
 
-The public demo application may occasionally be unavailable or change its interface. Tests require network access to Sauce Demo.
+L'application de démonstration peut parfois être indisponible ou changer d'interface. L'exécution des tests nécessite un accès réseau à Sauce Demo.
